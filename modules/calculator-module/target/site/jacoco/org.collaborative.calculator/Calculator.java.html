@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Calculator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Calculator Module</a> &gt; <a href="index.source.html" class="el_package">org.collaborative.calculator</a> &gt; <span class="el_source">Calculator.java</span></div><h1>Calculator.java</h1><pre class="source lang-java linenums">package org.collaborative.calculator;
+
+/**
+ * Calculateur financier pour les opérations courantes.
+ */
+<span class="fc" id="L6">public class Calculator {</span>
+
+    /**
+     * Calcule l'intérêt simple.
+     * Formule : I = P * R * T / 100
+     */
+    public double calculateSimpleInterest(double principal, double rate, double time) {
+<span class="pc bpc" id="L13" title="2 of 6 branches missed.">        if (principal &lt; 0 || rate &lt; 0 || time &lt; 0) {</span>
+<span class="fc" id="L14">            throw new IllegalArgumentException(&quot;Les paramètres ne peuvent pas être négatifs&quot;);</span>
+        }
+<span class="fc" id="L16">        return (principal * rate * time) / 100.0;</span>
+    }
+
+    /**
+     * Calcule l'intérêt composé.
+     * Formule : A = P(1 + r/100)^t
+     */
+    public double calculateCompoundInterest(double principal, double rate, double time, int frequency) {
+<span class="pc bpc" id="L24" title="4 of 8 branches missed.">        if (principal &lt; 0 || rate &lt; 0 || time &lt; 0 || frequency &lt;= 0) {</span>
+<span class="nc" id="L25">            throw new IllegalArgumentException(&quot;Paramètres invalides&quot;);</span>
+        }
+
+<span class="fc" id="L28">        double amount = principal * Math.pow(1 + (rate / 100.0 / frequency), frequency * time);</span>
+<span class="fc" id="L29">        return amount;</span>
+    }
+
+    /**
+     * Calcule le paiement mensuel pour un prêt.
+     */
+    public double calculateLoanPayment(double principal, double annualRate, int months) {
+<span class="pc bpc" id="L36" title="3 of 6 branches missed.">        if (principal &lt; 0 || annualRate &lt; 0 || months &lt;= 0) {</span>
+<span class="nc" id="L37">            throw new IllegalArgumentException(&quot;Paramètres invalides&quot;);</span>
+        }
+
+<span class="fc" id="L40">        double monthlyRate = annualRate / 100.0 / 12.0;</span>
+
+<span class="pc bpc" id="L42" title="1 of 2 branches missed.">        if (monthlyRate == 0) {</span>
+<span class="nc" id="L43">            return principal / months;</span>
+        }
+
+<span class="fc" id="L46">        double numerator = monthlyRate * Math.pow(1 + monthlyRate, months);</span>
+<span class="fc" id="L47">        double denominator = Math.pow(1 + monthlyRate, months) - 1;</span>
+
+<span class="fc" id="L49">        return principal * (numerator / denominator);</span>
+    }
+
+    /**
+     * Calcule le profit ou la perte.
+     */
+    public double calculateProfit(double costPrice, double sellingPrice) {
+<span class="pc bpc" id="L56" title="2 of 4 branches missed.">        if (costPrice &lt; 0 || sellingPrice &lt; 0) {</span>
+<span class="nc" id="L57">            throw new IllegalArgumentException(&quot;Les prix ne peuvent pas être négatifs&quot;);</span>
+        }
+<span class="fc" id="L59">        return sellingPrice - costPrice;</span>
+    }
+
+    /**
+     * Calcule le pourcentage de profit.
+     */
+    public double calculateProfitPercentage(double costPrice, double sellingPrice) {
+<span class="pc bpc" id="L66" title="1 of 2 branches missed.">        if (costPrice &lt;= 0) {</span>
+<span class="nc" id="L67">            throw new IllegalArgumentException(&quot;Le prix d'achat doit être &gt; 0&quot;);</span>
+        }
+
+<span class="fc" id="L70">        double profit = sellingPrice - costPrice;</span>
+<span class="fc" id="L71">        return (profit / costPrice) * 100.0;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

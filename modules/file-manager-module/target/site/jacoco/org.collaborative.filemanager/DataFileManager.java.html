@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DataFileManager.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">File Manager Module</a> &gt; <a href="index.source.html" class="el_package">org.collaborative.filemanager</a> &gt; <span class="el_source">DataFileManager.java</span></div><h1>DataFileManager.java</h1><pre class="source lang-java linenums">package org.collaborative.filemanager;
+
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.*;
+
+/**
+ * Gestionnaire de fichiers de données financières.
+ */
+<span class="fc" id="L12">public class DataFileManager {</span>
+
+    /**
+     * Lit un fichier de données CSV.
+     */
+    public List&lt;String&gt; readCSVFile(String filePath) throws IOException {
+<span class="pc bpc" id="L18" title="1 of 4 branches missed.">        if (filePath == null || filePath.trim().isEmpty()) {</span>
+<span class="fc" id="L19">            throw new IllegalArgumentException(&quot;Chemin invalide&quot;);</span>
+        }
+
+<span class="fc" id="L22">        List&lt;String&gt; lines = Files.readAllLines(</span>
+<span class="fc" id="L23">                Paths.get(filePath),</span>
+                StandardCharsets.UTF_8
+        );
+
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        if (lines.isEmpty()) {</span>
+<span class="fc" id="L28">            throw new IOException(&quot;Fichier vide&quot;);</span>
+        }
+
+<span class="fc" id="L31">        return lines;</span>
+    }
+
+    /**
+     * Exporte les données au format CSV.
+     */
+    public void writeCSVFile(String filePath, List&lt;String&gt; headers, List&lt;List&lt;String&gt;&gt; data) throws IOException {
+<span class="pc bpc" id="L38" title="3 of 6 branches missed.">        if (filePath == null || headers == null || data == null) {</span>
+<span class="nc" id="L39">            throw new IllegalArgumentException(&quot;Paramètres invalides&quot;);</span>
+        }
+
+<span class="fc" id="L42">        StringBuilder content = new StringBuilder();</span>
+
+<span class="fc" id="L44">        content.append(String.join(&quot;;&quot;, headers)).append(&quot;\n&quot;);</span>
+
+<span class="fc bfc" id="L46" title="All 2 branches covered.">        for (List&lt;String&gt; row : data) {</span>
+<span class="fc" id="L47">            content.append(String.join(&quot;;&quot;, row)).append(&quot;\n&quot;);</span>
+<span class="fc" id="L48">        }</span>
+
+<span class="fc" id="L50">        Files.write(</span>
+<span class="fc" id="L51">                Paths.get(filePath),</span>
+<span class="fc" id="L52">                content.toString().getBytes(StandardCharsets.UTF_8)</span>
+        );
+<span class="fc" id="L54">    }</span>
+
+    /**
+     * Parse une ligne CSV.
+     */
+    public String[] parseCSVLine(String line) {
+<span class="pc bpc" id="L60" title="2 of 4 branches missed.">        if (line == null || line.trim().isEmpty()) {</span>
+<span class="nc" id="L61">            throw new IllegalArgumentException(&quot;Ligne invalide&quot;);</span>
+        }
+
+<span class="fc" id="L64">        return line.split(&quot;;&quot;);</span>
+    }
+
+    /**
+     * Valide un fichier CSV.
+     */
+    public boolean validateCSVFile(String filePath, int expectedColumns) throws IOException {
+<span class="fc" id="L71">        List&lt;String&gt; lines = readCSVFile(filePath);</span>
+
+<span class="fc bfc" id="L73" title="All 2 branches covered.">        for (String line : lines) {</span>
+<span class="fc" id="L74">            String[] parts = parseCSVLine(line);</span>
+<span class="pc bpc" id="L75" title="1 of 2 branches missed.">            if (parts.length != expectedColumns) {</span>
+<span class="nc" id="L76">                return false;</span>
+            }
+<span class="fc" id="L78">        }</span>
+
+<span class="fc" id="L80">        return true;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>
